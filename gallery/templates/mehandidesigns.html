@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="back-container">
+    <button type="button" class="back-btn" onclick="history.back()">
+        <span class="back-arrow">←</span>
+        Back
+    </button>
+</div>
+<section class="gallery">
+
+    <h1>Our Services</h1>
+    <p>Discover Our Beauty & Mehandi Services</p>
+
+    <div class="gallery-container">
+
+        {% for design in designs %}
+
+        <div class="design-card">
+
+            <img src="{{ design.image.url }}"
+                 alt="{{ design.name }}">
+
+            <h3>{{ design.name }}</h3>
+
+            <p>{{ design.description }}</p>
+
+            <h4>₹{{ design.price }}</h4>
+
+        </div>
+
+        {% empty %}
+
+        <p>No designs available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+{% endblock %}

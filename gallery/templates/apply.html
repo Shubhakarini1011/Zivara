@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/apply.css' %}">
+
+<section class="apply-section">
+
+    <div class="apply-heading">
+        <h1>Join Our ZIVARA Team</h1>
+        <p>Turn Your Passion Into Your Profession</p>
+        <span>Apply Now as a Professional Artist</span>
+    </div>
+
+    <div class="apply-container">
+
+        <h2>Artist Application Form</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="success-message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST"
+              action="{% url 'apply' %}"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Artist Name</label>
+                {{ form.artist_name }}
+                {{ form.artist_name.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                {{ form.phone }}
+                {{ form.phone.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                {{ form.address }}
+                {{ form.address.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Specialization</label>
+                {{ form.specialization }}
+                {{ form.specialization.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Experience</label>
+                {{ form.experience }}
+                {{ form.experience.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Preferred Interview Date</label>
+                {{ form.preferred_interview_date }}
+                {{ form.preferred_interview_date.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Preferred Interview Time</label>
+                {{ form.preferred_interview_time }}
+                {{ form.preferred_interview_time.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Upload Resume</label>
+                {{ form.resume }}
+                {{ form.resume.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Upload Course Certificate</label>
+                {{ form.certificate }}
+                {{ form.certificate.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Upload Your Work Sample (Optional)</label>
+                {{ form.work_sample }}
+                {{ form.work_sample.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Upload Aadhaar Card</label>
+                {{ form.aadhaar_card }}
+                {{ form.aadhaar_card.errors }}
+
+                <small>
+                    Accepted formats: PDF, JPG, PNG. Maximum size: 5 MB.
+                </small>
+            </div>
+
+            <button type="submit" class="apply-btn">
+                Submit Application
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

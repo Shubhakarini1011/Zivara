@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="back-container">
+    <button type="button" class="back-btn" onclick="history.back()">
+        <span class="back-arrow">←</span>
+        Back
+    </button>
+</div>
+
+<div class="login-section">
+
+    <div class="login-box">
+
+        <h1>Welcome to ZIVARA</h1>
+
+        <p>Login to Book Your Appointment</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="error-message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+
+            {% csrf_token %}
+
+            {% if next and next != 'None' %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <label>Username</label>
+
+            <input type="text"
+                   name="username"
+                   placeholder="Enter your username"
+                   required>
+
+            <label>Password</label>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p>Don't have an account?</p>
+
+        <a href="{% url 'signup' %}">Create Account</a>
+
+    </div>
+
+</div>
+
+{% endblock %}
+```

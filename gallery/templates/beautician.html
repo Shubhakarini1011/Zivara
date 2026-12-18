@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="back-container">
+    <button type="button" class="back-btn" onclick="history.back()">
+        <span class="back-arrow">←</span>
+        Back
+    </button>
+</div>
+<section class="beautician-section">
+
+    <h1>Our Beautician Gallery</h1>
+
+    <p>Explore Our Beauty & Makeup Collections</p>
+
+    <div class="beautician-container">
+
+        {% for item in images %}
+
+        <div class="beautician-card">
+
+            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+
+            <h3>{{ item.title }}</h3>
+
+            <p>{{ item.description }}</p>
+
+        </div>
+
+        {% empty %}
+
+        <p>No Beautician Images Available</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

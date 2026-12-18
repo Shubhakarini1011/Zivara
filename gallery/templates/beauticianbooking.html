@@ -1,0 +1,91 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet"
+href="{% static 'css/beauticianbooking.css' %}">
+
+<div class="back-container">
+    <button type="button" class="back-btn"
+            onclick="history.back()">
+        ← Back
+    </button>
+</div>
+
+<section class="beauty-booking">
+
+    <div class="booking-title">
+        <h1>Beautician Booking</h1>
+        <p>Book Your Beauty Appointment</p>
+    </div>
+
+    <div class="beauty-card">
+
+        <h2>Welcome to ZIVARA</h2>
+
+        <p>
+            Choose your preferred beautician service
+            and book your appointment with us.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="booking-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Your Name</label>
+                {{ form.customer_name }}
+                {{ form.customer_name.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                {{ form.phone }}
+                {{ form.phone.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Select Beauty Service</label>
+                {{ form.beauty_service }}
+                {{ form.beauty_service.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Appointment Date</label>
+                {{ form.booking_date }}
+                {{ form.booking_date.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Appointment Time</label>
+                {{ form.booking_time }}
+                {{ form.booking_time.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>Additional Requirements</label>
+                {{ form.message }}
+                {{ form.message.errors }}
+            </div>
+
+            <button type="submit" class="book-btn">
+                Continue Booking
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

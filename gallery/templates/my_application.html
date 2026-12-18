@@ -1,0 +1,112 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/my_application.css' %}">
+<div class="back-container">
+    <button type="button" class="back-btn" onclick="history.back()">
+        <span class="back-arrow">←</span>
+        Back
+    </button>
+</div>
+<section class="my-application-section">
+
+    <h1>My Artist Application</h1>
+
+    {% if application %}
+
+    <div class="application-card">
+
+        <h2>{{ application.artist_name }}</h2>
+
+        <p>
+            <strong>Email:</strong>
+            {{ application.email }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ application.phone }}
+        </p>
+
+        <p>
+            <strong>Specialization:</strong>
+            {{ application.specialization }}
+        </p>
+
+        <p>
+            <strong>Experience:</strong>
+            {{ application.experience }}
+        </p>
+
+        <p>
+            <strong>Application Status:</strong>
+            {{ application.status }}
+        </p>
+
+        <p>
+            <strong>Applied Date:</strong>
+            {{ application.applied_date|date:"d-m-Y" }}
+        </p>
+
+        <hr>
+
+        <!-- User Preferred Interview Details -->
+
+        <div class="interview-box">
+
+            <h3>Your Preferred Interview Schedule</h3>
+
+            {% if application.preferred_interview_date %}
+
+                <p>
+                    <strong>Preferred Date:</strong>
+                    {{ application.preferred_interview_date|date:"d-m-Y" }}
+                </p>
+
+            {% else %}
+
+                <p>Preferred date not selected.</p>
+
+            {% endif %}
+
+            {% if application.preferred_interview_time %}
+
+                <p>
+                    <strong>Preferred Time:</strong>
+                    {{ application.preferred_interview_time|time:"h:i A" }}
+                </p>
+
+            {% else %}
+
+                <p>Preferred time not selected.</p>
+
+            {% endif %}
+
+        </div>
+
+        {% if application.admin_message %}
+
+            <div class="interview-box">
+
+                <h3>Admin Message</h3>
+
+                <p>{{ application.admin_message }}</p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+        <p>You have not submitted any application yet.</p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

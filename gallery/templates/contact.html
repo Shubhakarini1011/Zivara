@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %} Contact{% endblock %}
+{% block content %}
+
+
+<br>
+
+<section class="hero">
+    <h2>Contact Us</h2>
+    <p>We Would Love To Hear From You</p>
+</section>
+
+<section class="contact-container">
+
+    <div class="contact-info">
+        <h2>Get In Touch</h2>
+
+        <p>
+            Have questions or want to book an appointment?
+            Contact us. We are always happy to help you.
+        </p>
+
+        <h3>Our Details</h3>
+
+        <p>📍 Address: Coimbatore, Tamil Nadu</p>
+        <p>📞 Phone: +91 98765 43210</p>
+        <p>✉ Email: zivara@gmail.com</p>
+        <p>⏰ Working Hours: 9 AM - 8 PM</p>
+    </div>
+
+    <div class="contact-form">
+        <h2>Send Us A Message</h2>
+
+        <form>
+            <label>Your Name</label>
+            <input type="text" placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Enter your phone number" required>
+
+            <label>Select Service</label>
+            <select required>
+                <option value="">Choose a service</option>
+                <option>Bridal Makeup</option>
+                <option>Mehendi Design</option>
+                <option>Party Makeup</option>
+                <option>Hair Styling</option>
+                <option>Facial & Skin Care</option>
+            </select>
+
+            <label>Your Message</label>
+            <textarea placeholder="Write your message here"></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+</section>
+
+<section class="location">
+    <h2>Visit Our Location</h2>
+    <p>We are here to make your special moments beautiful.</p>
+    <p>Coimbatore, Tamil Nadu, India</p>
+</section>
+
+<footer>
+    <h2>ZIVARA</h2>
+    <p>Beauty • Elegance • Tradition</p>
+    <p>© 2026 ZIVARA. All Rights Reserved.</p>
+</footer>
+{% endblock %}

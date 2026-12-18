@@ -1,0 +1,138 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/mehandi_confirmation.css' %}">
+
+<section class="confirmation-page">
+
+    <div class="confirmation-box">
+
+        <!-- Success Icon -->
+        <div class="success-icon">✓</div>
+
+        <h1>Booking Successful!</h1>
+
+        <p class="success-message">
+            Thank you for choosing ZIVARA.
+            Your Mehandi booking has been successfully placed.
+        </p>
+
+        <!-- Booking Details -->
+        <h2>Booking Details</h2>
+
+        <div class="booking-details">
+
+            <p>
+                <strong>Booking ID:</strong>
+                #{{ order.id }}
+            </p>
+
+            <p>
+                <strong>Customer Name:</strong>
+                {{ order.customer_name }}
+            </p>
+
+            <p>
+                <strong>Phone Number:</strong>
+                {{ order.phone }}
+            </p>
+
+            <p>
+                <strong>Event Date:</strong>
+                {{ order.booking_date|date:"d-m-Y" }}
+            </p>
+
+        </div>
+
+        <!-- Selected Designs -->
+        <h2>Selected Mehandi Designs</h2>
+
+        <div class="ordered-designs">
+
+            {% for item in order.items.all %}
+
+            <div class="ordered-item">
+
+                <h3>{{ item.design.name }}</h3>
+
+                <p>
+                    <strong>Price per hand:</strong>
+                    ₹{{ item.price_per_hand }}
+                </p>
+
+                <p>
+                    <strong>Number of Hands:</strong>
+                    {{ item.number_of_hands }}
+                </p>
+
+                <p>
+                    <strong>Subtotal:</strong>
+                    ₹{{ item.subtotal }}
+                </p>
+
+            </div>
+
+            {% empty %}
+
+            <p>No designs found.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Total Amount -->
+        <div class="total-box">
+
+            <h2>
+                Total Amount: ₹{{ order.total_amount }}
+            </h2>
+
+        </div>
+
+        <!-- Payment Details -->
+        <div class="payment-box">
+
+            <h2>Payment Method</h2>
+
+            <h3>Cash on Delivery (COD)</h3>
+
+            <p>
+                You can pay the amount in cash when
+                the service is provided.
+            </p>
+
+        </div>
+
+        <!-- Further Details -->
+        <div class="contact-box">
+
+            <h2>Further Details</h2>
+
+            <p>
+                For any queries or booking assistance,
+                please contact us.
+            </p>
+
+            <p class="contact-number">
+                📞 +91 9876543210
+            </p>
+
+        </div>
+
+        <!-- Thank You -->
+        <h3 class="thank-you">
+            Thank You for Booking with ZIVARA!
+        </h3>
+
+        <a href="{% url 'home' %}" class="home-btn">
+            Back to Home
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

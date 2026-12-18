@@ -1,0 +1,81 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="back-container">
+    <button type="button" class="back-btn" onclick="history.back()">
+        <span class="back-arrow">←</span>
+        Back
+    </button>
+</div>
+<div class="booking-section">
+
+    <h1>Book Your Appointment</h1>
+    <p>Choose Your Preferred Service</p>
+
+    <div class="booking-container">
+
+        {% for service in services %}
+
+        <div class="booking-card">
+
+            <img src="{{ service.image.url }}"
+                 alt="{{ service.service_name }}">
+
+            <h2>{{ service.service_name }}</h2>
+
+            <p>{{ service.description }}</p>
+
+            {% if service.service_name == "Mehandi Service" or service.service_name == "Mehandi Booking" %}
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'mehandibooking' %}"
+                       class="book-btn">
+                        Book Mehandi
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}?next={% url 'mehandibooking' %}"
+                       class="book-btn">
+                        Book Mehandi
+                    </a>
+
+                {% endif %}
+
+
+            {% elif service.service_name == "Bridal Makeup service" or service.service_name == "Beautician Service" %}
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'beauticianbooking' %}"
+                       class="book-btn">
+                        Book Beautician
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}?next={% url 'beauticianbooking' %}"
+                       class="book-btn">
+                        Book Beautician
+                    </a>
+
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+            <p>No services available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

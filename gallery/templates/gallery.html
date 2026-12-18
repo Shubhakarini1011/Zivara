@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %} Contact{% endblock %}
+{% block content %}
+<h1> Zivara Store</h1>
+
+{% for chocolate in chocolates %}
+
+<h2>
+{{ chocolate.name }}
+</h2>
+
+<img src="{{ chocolate.image.url }}" width="200">
+
+{% endfor %}
+{% endblock %}

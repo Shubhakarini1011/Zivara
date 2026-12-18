@@ -1,0 +1,150 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="back-container">
+    <button type="button" class="back-btn" onclick="history.back()">
+        <span class="back-arrow">←</span>
+        Back
+    </button>
+</div>
+<link rel="stylesheet" href="{% static 'css/mehandi_booking.css' %}">
+
+<section class="booking-page">
+
+    <div class="booking-title">
+        <h1>Mehandi Booking</h1>
+        <p>Select Multiple Designs & Book Your Special Day</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <h2 class="section-title">Select Your Mehandi Designs</h2>
+
+        <div class="design-container">
+
+            {% for design in designs %}
+
+            <div class="design-card">
+
+                <label>
+                    <input type="checkbox"
+                           name="selected_designs"
+                           value="{{ design.id }}"
+                           class="design-checkbox">
+
+                    <img src="{{ design.image.url }}"
+                         alt="{{ design.name }}">
+
+                    <div class="design-info">
+                        <h3>{{ design.name }}</h3>
+                        <h4>₹{{ design.price }} / hand</h4>
+                    </div>
+                </label>
+
+                <label>Number of Hands</label>
+
+                <select name="hands_{{ design.id }}"
+                        class="hands-select">
+                    <option value="1">1 Hand</option>
+                    <option value="2">2 Hands</option>
+                    <option value="3">3 Hands</option>
+                    <option value="4">4 Hands</option>
+                </select>
+
+                <p>
+                    Subtotal: ₹<span class="subtotal">0</span>
+                </p>
+
+                <input type="hidden"
+                       class="design-price"
+                       value="{{ design.price }}">
+
+            </div>
+
+            {% empty %}
+                <p>No Mehandi designs available.</p>
+            {% endfor %}
+
+        </div>
+
+        <div class="calculator">
+            <h2>Booking Summary</h2>
+            <p>Selected Designs: <span id="count">0</span></p>
+            <h2>Total Amount: ₹<span id="total">0</span></h2>
+        </div>
+
+        <div class="customer-details">
+
+            <h2>Customer Details</h2>
+
+            <input type="text"
+                   name="customer_name"
+                   placeholder="Enter Your Name"
+                   required>
+
+            <input type="tel"
+                   name="phone"
+                   placeholder="Enter Phone Number"
+                   required>
+
+            <label>Event Date</label>
+
+            <input type="date"
+                   name="booking_date"
+                   required>
+
+            <button type="submit">
+                Confirm Booking
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<script>
+function calculateTotal() {
+
+    let cards = document.querySelectorAll('.design-card');
+
+    let total = 0;
+    let count = 0;
+
+    cards.forEach(function(card) {
+
+        let checkbox = card.querySelector('.design-checkbox');
+        let price = Number(card.querySelector('.design-price').value);
+        let hands = Number(card.querySelector('.hands-select').value);
+        let subtotal = 0;
+
+        if (checkbox.checked) {
+            subtotal = price * hands;
+            total += subtotal;
+            count++;
+        }
+
+        card.querySelector('.subtotal').innerText = subtotal;
+    });
+
+    document.getElementById('total').innerText = total;
+    document.getElementById('count').innerText = count;
+}
+
+document.querySelectorAll('.design-checkbox, .hands-select')
+.forEach(function(element) {
+    element.addEventListener('change', calculateTotal);
+});
+
+</script>
+
+{% endblock %}
