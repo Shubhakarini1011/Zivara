@@ -5,6 +5,7 @@ requires-python = ">=3.10"
 dependencies = [
     "Django==5.2.11",
     "Pillow==12.3.0",
+    "whitenoise==6.9.0",
 ]
 
 [tool.vercel]
