@@ -1,2 +1,11 @@
+[project]
+name = "zivara"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = [
+    "Django==5.2.11",
+    "Pillow==12.3.0",
+]
+
 [tool.vercel]
 entrypoint = "myzivara.wsgi:application"
